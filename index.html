@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>지금, 세계는 10 — 세계 7개 지역 현지 뉴스 Top 10</title>
+    <meta
+      name="description"
+      content="미국·중국·인도·러시아·일본·EU·한국의 현지 언론 뉴스 Top 10을 한국어 헤드라인과 3줄 요약으로 제공하는 뉴스 앱입니다."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d12;
+        --surface: #151922;
+        --line: #232936;
+        --text: #eef1f7;
+        --muted: #9aa4b6;
+        --accent: #4f8cff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 20px 72px;
+      }
+      header h1 {
+        font-size: 30px;
+        line-height: 1.35;
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+      header p.lead {
+        color: var(--muted);
+        margin: 0 0 32px;
+        font-size: 16px;
+      }
+      section {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 14px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0 0 10px;
+      }
+      ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover,
+      a:focus {
+        text-decoration: underline;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .card h3 {
+        font-size: 15px;
+        margin: 0 0 6px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .mail {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 24px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .headline {
+        font-size: 14px;
+        color: var(--text);
+        margin: 2px 0 8px;
+      }
+      .headline span {
+        color: var(--muted);
+        margin-right: 8px;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 16px;
+        background: var(--surface);
+        margin-bottom: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      details[open] summary {
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>지금, 세계는 10</h1>
+        <p class="lead">
+          미국 · 중국 · 인도 · 러시아 · 일본 · EU · 한국, 7개 지역의
+          <strong>현지 언론</strong>이 그 나라 사람들에게 중요한 뉴스 Top 10을
+          한국어 헤드라인과 정확히 3줄 요약으로 전합니다.
+        </p>
+      </header>
+
+      <section id="recent">
+        <h2>최근 헤드라인</h2>
+        <p class="muted" id="recent-status">불러오는 중…</p>
+        <div id="recent-list"></div>
+      </section>
+
+      <section>
+        <h2>뉴스 출처</h2>
+        <p class="muted">
+          각 지역의 공개 RSS 피드만 사용하며, 기사 전문을 저장하거나 화면에
+          표시하지 않습니다. 앱에는 번역한 헤드라인, 직접 작성한 3줄 요약, 매체명,
+          원문 링크만 표시합니다.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>🇺🇸 미국</h3>
+            <p>NPR, CBS News, The New York Times, PBS NewsHour</p>
+          </div>
+          <div class="card">
+            <h3>🇨🇳 중국</h3>
+            <p>CGTN(국영), 中新网(국영), 36氪, Pandaily</p>
+          </div>
+          <div class="card">
+            <h3>🇮🇳 인도</h3>
+            <p>Times of India, The Hindu, NDTV, Hindustan Times</p>
+          </div>
+          <div class="card">
+            <h3>🇷🇺 러시아</h3>
+            <p>TASS(국영), 코메르산트, Interfax, RBC</p>
+          </div>
+          <div class="card">
+            <h3>🇯🇵 일본</h3>
+            <p>NHK, 아사히신문, 마이니치신문, Japan Times, Yahoo!ニュース</p>
+          </div>
+          <div class="card">
+            <h3>🇪🇺 EU</h3>
+            <p>Euronews, Euractiv, Politico Europe, EUobserver</p>
+          </div>
+          <div class="card">
+            <h3>🇰🇷 한국</h3>
+            <p>연합뉴스, 조선일보, 동아일보, 경향신문</p>
+          </div>
+        </div>
+        <p class="muted" style="margin-top: 14px">
+          국영·친정부 매체는 앱에서 <strong>국영</strong> 배지로 표시합니다.
+        </p>
+      </section>
+
+      <section>
+        <h2>앱 정보</h2>
+        <ul>
+          <li>앱 이름: 지금, 세계는 10</li>
+          <li>패키지: com.dkrndidl.globalnews</li>
+          <li>운영: 개인 개발자</li>
+          <li>수익: 광고 (Google AdMob)</li>
+          <li>뉴스 선정·번역·요약: AI 보조 사용, 원문 링크 제공</li>
+          <li>보관: 기사는 7일치만 보관하며 좋아요는 기기에만 저장합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>문의하기</h2>
+        <p>
+          뉴스 정정 요청, 오류 신고, 제휴 문의는 아래 이메일로 보내 주세요.
+        </p>
+        <p class="mail">
+          <a href="mailto:wagzak0123@gmail.com">wagzak0123@gmail.com</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>개인정보처리방침</h2>
+        <p>
+          <a
+            href="https://intriguing-freckle-ea2.notion.site/10-429bfbe1a0948096a238dbfd38ae14a0"
+            rel="noopener"
+            >개인정보처리방침 보기</a
+          >
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          © 2026 지금, 세계는 10. 뉴스 저작권은 각 매체에 있으며, 앱은 원문으로
+          연결하는 링크와 요약만 제공합니다.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var url = 'https://luqnllggushtnlngjmxz.supabase.co';
+        var key = 'sb_publishable_dD9G0ShN4ZyNTaM';
+        var status = document.getElementById('recent-status');
+        var list = document.getElementById('recent-list');
+        var labels = {
+          US: '🇺🇸 미국',
+          CN: '🇨🇳 중국',
+          IN: '🇮🇳 인도',
+          RU: '🇷🇺 러시아',
+          JP: '🇯🇵 일본',
+          EU: '🇪🇺 EU',
+          KR: '🇰🇷 한국',
+        };
+        var order = ['US', 'CN', 'IN', 'RU', 'JP', 'EU', 'KR'];
+
+        function api(path) {
+          return fetch(url + '/rest/v1/' + path, {
+            headers: { apikey: key, Authorization: 'Bearer ' + key },
+          }).then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          });
+        }
+
+        api('batches?select=id,slot_kst,updated_at&order=slot_kst.desc&limit=1')
+          .then(function (batches) {
+            var batch = batches && batches[0];
+            if (!batch) throw new Error('no batch');
+            return api(
+              'batch_items?select=country,rank,category,articles(title_ko)' +
+                '&batch_id=eq.' +
+                batch.id +
+                '&order=country.asc,rank.asc',
+            ).then(function (items) {
+              return { batch: batch, items: items };
+            });
+          })
+          .then(function (data) {
+            var byCountry = {};
+            data.items.forEach(function (item) {
+              (byCountry[item.country] = byCountry[item.country] || []).push(
+                item,
+              );
+            });
+            if (!data.items.length) throw new Error('no items');
+
+            var updated = new Date(data.batch.updated_at);
+            status.textContent =
+              '마지막 업데이트 ' +
+              updated.toLocaleString('ko-KR', {
+                timeZone: 'Asia/Seoul',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+              }) +
+              ' (KST) · 최신 수집분 Top 3';
+
+            list.innerHTML = '';
+            order.forEach(function (country) {
+              var rows = (byCountry[country] || []).slice(0, 3);
+              if (!rows.length) return;
+              var details = document.createElement('details');
+              var summary = document.createElement('summary');
+              summary.textContent = labels[country] || country;
+              details.appendChild(summary);
+              rows.forEach(function (row) {
+                var p = document.createElement('p');
+                p.className = 'headline';
+                var rank = document.createElement('span');
+                rank.textContent = row.rank + '.';
+                p.appendChild(rank);
+                p.appendChild(
+                  document.createTextNode(
+                    (row.articles && row.articles.title_ko) || '',
+                  ),
+                );
+                details.appendChild(p);
+              });
+              list.appendChild(details);
+            });
+          })
+          .catch(function () {
+            status.textContent =
+              '최근 헤드라인을 불러오지 못했습니다. 앱에서 최신 뉴스를 확인해 주세요.';
+          });
+      })();
+    </script>
+  </body>
+</html>
